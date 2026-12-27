@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030712">
+<title>GENESIS // X-SPECIES MUTATION HOLO-LAB</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030712;--panel:rgba(8,18,34,.78);--line:rgba(0,245,212,.22);--cyan:#00f5d4;--violet:#9b5de5;--red:#ff0055;--muted:#7f96aa;--white:#e7f5ff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--white);font-family:'Rajdhani',sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(0,245,212,.075),transparent 48%),linear-gradient(rgba(0,245,212,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,212,.025) 1px,transparent 1px);background-size:auto,34px 34px,34px 34px;mask-image:linear-gradient(to bottom,black,transparent 95%)}
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.65}
+.app{position:relative;z-index:1;height:100dvh;display:flex;flex-direction:column;padding:13px 17px 15px;gap:11px;max-width:1920px;margin:auto}
+.topbar{height:56px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);flex-shrink:0}
+.brand{font:700 16px Orbitron;letter-spacing:2px;color:#efffff}.brand span{color:var(--cyan);text-shadow:0 0 15px #00f5d477}
+.eyebrow,.mono{font-family:'JetBrains Mono',monospace;letter-spacing:1px}.eyebrow{font-size:9px;color:var(--muted);text-transform:uppercase}.sys{display:flex;gap:18px;align-items:center;font:10px 'JetBrains Mono';color:#8da6b9}.live{color:var(--cyan)}.live:before{content:"";display:inline-block;width:6px;height:6px;background:var(--cyan);border-radius:50%;margin-right:7px;box-shadow:0 0 9px var(--cyan)}
+.console{display:grid;grid-template-columns:minmax(240px, .88fr) minmax(440px,1.7fr) minmax(250px,.92fr);gap:11px;flex:1;min-height:0}
+.panel{position:relative;min-height:0;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,13px 100%,0 calc(100% - 13px));box-shadow:0 0 28px rgba(0,245,212,.035),inset 0 0 24px rgba(0,245,212,.018);padding:13px;overflow:hidden}
+.panel:after{content:"";position:absolute;top:0;left:0;width:34px;height:2px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid rgba(255,255,255,.08)}
+.panel-title{font:600 10px Orbitron;letter-spacing:1.5px;color:#c8e9f5}.index{font:10px 'JetBrains Mono';color:var(--cyan)}
+.left,.right{display:flex;flex-direction:column;overflow:auto;scrollbar-width:thin;scrollbar-color:#1d5260 transparent}
+.field-label{font:9px 'JetBrains Mono';color:#7e9aab;letter-spacing:1.2px;text-transform:uppercase;margin:10px 0 7px}
+.species{width:100%;text-align:left;border:1px solid rgba(145,185,205,.14);background:rgba(255,255,255,.025);padding:9px 10px;margin-bottom:6px;cursor:pointer;transition:.2s;display:flex;justify-content:space-between;align-items:center}
+.species:hover,.species.active{border-color:var(--cyan);background:rgba(0,245,212,.08);box-shadow:inset 3px 0 var(--cyan),0 0 14px rgba(0,245,212,.07)}
+.species strong{display:block;font-size:14px;line-height:1.05;font-weight:700}.species small{font:9px 'JetBrains Mono';color:#7892a5}
+.species .tag{font:8px 'JetBrains Mono';color:var(--cyan);border:1px solid #00f5d44c;padding:3px 5px}
+select,.action,.mutate-select{background:#081525;color:#d9f4ff;border:1px solid rgba(0,245,212,.25);padding:9px 10px;font:10px 'JetBrains Mono';outline:none;width:100%;cursor:pointer}
+select:focus,.action:focus,.mutate-select:focus{border-color:var(--cyan)}
+.stress-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.action{font-size:9px;min-height:40px;transition:.2s;text-align:left}.action:hover{border-color:var(--violet);color:#fff;background:rgba(155,93,229,.13);box-shadow:0 0 14px #9b5de522}
+.action span{display:block;color:#7892a5;font-size:8px;margin-top:3px}
+.center{display:flex;flex-direction:column;gap:10px;min-width:0}
+.sequence-box{flex:0 0 auto}
+.sequence-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sequence{display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;min-height:65px}
+.base{width:27px;height:31px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.035);font:11px 'JetBrains Mono';cursor:pointer;transition:.15s;color:#dff}.base:hover,.base.selected{transform:translateY(-3px);border-color:white;box-shadow:0 0 12px currentColor}
+.base.A{color:#00f5d4}.base.T{color:#ffb86b}.base.C{color:#69a9ff}.base.G{color:#c792ea}
+.base.changed{background:rgba(255,0,85,.16);border-color:#ff0055}
+.sequence-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.small-btn{border:1px solid rgba(0,245,212,.25);background:rgba(0,245,212,.045);color:#bdeee8;padding:7px 9px;font:9px 'JetBrains Mono';cursor:pointer;transition:.2s}
+.small-btn:hover{background:rgba(0,245,212,.14);border-color:var(--cyan)}
+.small-btn.danger{border-color:#ff005555;color:#ff8cac}.small-btn.violet{border-color:#9b5de555;color:#c8a6ff}
+.viz{flex:1;min-height:190px;position:relative;border:1px solid rgba(0,245,212,.15);background:radial-gradient(ellipse at 50% 50%,rgba(10,65,78,.22),rgba(2,8,20,.55) 70%);overflow:hidden}
+#molCanvas{position:absolute;inset:0;width:100%;height:100%}
+.viz-label{position:absolute;top:10px;left:12px;font:9px 'JetBrains Mono';color:#80a8b7;letter-spacing:1px;pointer-events:none}
+.viz-legend{position:absolute;bottom:9px;left:12px;display:flex;gap:12px;font:8px 'JetBrains Mono';color:#8da6b9}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px}
+.translation{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:0 0 auto}
+.readout{border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.025);padding:9px;min-width:0}
+.readout .value{font:11px 'JetBrains Mono';color:#c8f8f1;line-height:1.8;overflow-wrap:anywhere;min-height:22px}
+.readout .field-label{margin:0 0 5px}
+.status-line{font:9px 'JetBrains Mono';color:var(--muted);margin-top:8px;min-height:13px}
+.metric{margin:12px 0 15px}.metric-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c4d9e5}.metric-head b{font:11px 'JetBrains Mono';color:var(--cyan)}
+.track{height:5px;background:rgba(255,255,255,.08);margin-top:7px;overflow:hidden}.fill{height:100%;width:50%;background:var(--cyan);box-shadow:0 0 10px currentColor;transition:width .6s ease,background .3s}
+.metric-note{font:8px 'JetBrains Mono';color:#71899b;margin-top:5px}
+.phenotype{border-top:1px solid rgba(255,255,255,.09);margin-top:8px;padding-top:11px;font-size:13px;line-height:1.28;color:#b7cad7}
+.phenotype strong{color:#e9fbff}.mutation-class{display:inline-block;font:9px 'JetBrains Mono';padding:4px 7px;border:1px solid #00f5d455;color:var(--cyan);margin:5px 0 8px}
+.foot{height:18px;display:flex;justify-content:space-between;align-items:center;font:8px 'JetBrains Mono';color:#597285;flex-shrink:0}
+.boot{position:fixed;z-index:10;inset:0;background:#020611;display:grid;place-items:center;transition:opacity .7s,visibility .7s}
+.boot.hide{opacity:0;visibility:hidden}.boot-inner{width:min(440px,85vw);text-align:center}.boot-logo{font:800 clamp(24px,5vw,42px) Orbitron;letter-spacing:5px;color:#eaffff;text-shadow:0 0 25px #00f5d477}.boot-sub{font:10px 'JetBrains Mono';letter-spacing:3px;color:var(--cyan);margin:14px}
+.boot-track{height:2px;background:#19313e;margin:25px 0;overflow:hidden}.boot-progress{height:100%;width:0;background:var(--cyan);box-shadow:0 0 15px var(--cyan);animation:boot 2.1s ease forwards}
+@keyframes boot{to{width:100%}}.boot-log{font:9px 'JetBrains Mono';color:#66889b;line-height:2}
+.notice{position:fixed;z-index:5;bottom:28px;left:50%;transform:translate(-50%,20px);opacity:0;background:#102333;border:1px solid var(--cyan);padding:9px 15px;font:10px 'JetBrains Mono';transition:.25s;pointer-events:none}.notice.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1050px){html,body{height:auto;min-height:100%;overflow:auto}.app{height:auto;min-height:100dvh}.console{grid-template-columns:1fr 1.5fr}.right{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:0 15px}.right .panel-head,.right .phenotype{grid-column:1/-1}.right .field-label:first-of-type{grid-column:1/-1}.viz{min-height:250px}}
+@media(max-width:700px){.app{padding:10px}.topbar{height:auto;min-height:54px}.brand{font-size:11px;letter-spacing:1px}.sys{gap:7px;font-size:8px}.console{display:flex;flex-direction:column}.panel{min-height:auto}.left{max-height:none}.center{min-height:580px}.right{display:flex}.viz{min-height:260px}.sequence{gap:3px}.base{width:24px;height:29px}.foot{font-size:7px}.hide-mobile{display:none}}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div class="boot" id="boot"><div class="boot-inner"><div class="boot-logo">GENESIS<span style="color:#00f5d4"> //</span></div><div class="boot-sub">X-SPECIES MUTATION HOLO-LAB</div><div class="boot-track"><div class="boot-progress"></div></div><div class="boot-log" id="bootLog">INITIALIZING GENOMIC SUBSYSTEMS...<br>CALIBRATING CENTRAL DOGMA ENGINE...<br>ESTABLISHING HOLOGRAPHIC LINK...</div></div></div>
+<div class="app">
+<header class="topbar"><div><div class="brand">GENESIS <span>// X-SPECIES</span></div><div class="eyebrow" style="margin-top:4px">Mutation holo-lab <span style="color:#405c70">/</span> comparative genomics interface</div></div><div class="sys"><span class="live">SYSTEM ONLINE</span><span class="hide-mobile">BUILD 01.26</span><span id="clock">00:00:00</span></div></header>
+<main class="console">
+<aside class="panel left">
+ <div class="panel-head"><span class="panel-title">01 / SPECIMEN & MUTAGEN BAY</span><span class="index">INPUT</span></div>
+ <div class="field-label">Select biological specimen</div>
+ <div id="speciesList">
+  <button class="species active" data-species="ecoli"><span><strong><i>E. coli</i></strong><small>PROKARYOTE / rpoB</small></span><span class="tag">EC-01</span></button>
+  <button class="species" data-species="fly"><span><strong><i>D. melanogaster</i></strong><small>ANIMAL EVO-DEVO / Antp</small></span><span class="tag">DM-02</span></button>
+  <button class="species" data-species="maize"><span><strong><i>Z. mays</i></strong><small>PLANT / C1 · Ac/Ds</small></span><span class="tag">ZM-03</span></button>
+  <button class="species" data-species="human"><span><strong><i>H. sapiens</i></strong><small>MAMMAL / CCR5 · HBB</small></span><span class="tag">HS-04</span></button>
+ </div>
+ <div class="field-label">Target locus</div><select id="geneSelect"><option value="rpoB">rpoB — RNA polymerase β</option></select>
+ <div class="field-label">Mutagenic stressor simulation</div>
+ <div class="stress-grid">
+  <button class="action" data-stress="uv">UV RADIATION<span>pyrimidine lesions</span></button>
+  <button class="action" data-stress="ems">EMS CHEMICAL<span>alkylation / transition</span></button>
+  <button class="action" data-stress="transposon">TRANSPOSON JUMP<span>mobile DNA insertion</span></button>
+  <button class="action" data-stress="replication">REPLICATION ERROR<span>polymerase mispairing</span></button>
+ </div>
+ <div class="field-label">Mutation operation</div>
+ <select id="operation"><option value="sub">Point substitution</option><option value="ins">Single-base insertion</option><option value="del">Single-base deletion</option></select>
+ <div class="field-label">Base replacement / insertion</div>
+ <select id="newBase"><option>A</option><option>T</option><option>C</option><option>G</option></select>
+ <div style="margin-top:auto;padding-top:12px;border-top:1px solid #ffffff12">
+  <div class="eyebrow">MODEL SCOPE</div><div style="font-size:11px;color:#8ba4b5;line-height:1.35;margin-top:5px">Educational sequence sandbox. Stressors trigger deterministic in-silico edits only; no laboratory exposure or wet-lab protocol is represented.</div>
+ </div>
+</aside>
+<section class="center">
+ <div class="panel sequence-box">
+  <div class="panel-head"><span class="panel-title">02 / LIVE MOLECULAR SEQUENCER</span><span class="index" id="seqCount">30 NT</span></div>
+  <div class="sequence-meta"><div><div class="eyebrow">CODING-STRAND DNA · 5′ → 3′</div><div class="eyebrow" id="geneMeta" style="color:#00f5d4;margin-top:4px">rpoB / TEACHING FRAGMENT</div></div><div class="eyebrow">SELECT A BASE TO EDIT</div></div>
+  <div class="sequence" id="sequence"></div>
+  <div class="sequence-actions"><button class="small-btn" id="applyMutation">APPLY EDIT TO SELECTED BASE</button><button class="small-btn violet" id="reset">↺ RESET SEQUENCE</button><button class="small-btn" id="randomize">GENERATE VARIANT</button></div>
+  <div class="status-line" id="editStatus">Awaiting nucleotide selection. Select a base to inspect its coordinate.</div>
+ </div>
+ <div class="viz">
+  <canvas id="molCanvas"></canvas><div class="viz-label">HOLOGRAPHIC MOLECULAR FIELD // LIVE PROJECTION</div>
+  <div class="viz-legend"><span><i class="dot" style="background:#00f5d4"></i>REFERENCE</span><span><i class="dot" style="background:#9b5de5"></i>ADAPTIVE MODEL</span><span><i class="dot" style="background:#ff0055"></i>DISRUPTION</span></div>
+ </div>
+ <div class="translation">
+  <div class="readout"><div class="field-label">TRANSCRIBED mRNA · 5′ → 3′</div><div class="value" id="mrna">—</div></div>
+  <div class="readout"><div class="field-label">TRANSLATED POLYPEPTIDE</div><div class="value" id="protein">—</div></div>
+ </div>
+ <div class="readout"><div class="field-label">CENTRAL DOGMA ANALYSIS</div><div class="value" id="analysisText">Select a specimen to initialize translation.</div><div class="status-line" id="mutationStatus">CLASS: REFERENCE / NO EDIT</div></div>
+</section>
+<aside class="panel right">
+ <div class="panel-head"><span class="panel-title">03 / EVOLUTIONARY TELEMETRY</span><span class="index">OUTPUT</span></div>
+ <div class="field-label">Model-derived indicators · illustrative</div>
+ <div class="metric"><div class="metric-head"><span>Protein folding stability</span><b id="stabilityVal">94%</b></div><div class="track"><div class="fill" id="stabilityBar" style="width:94%"></div></div><div class="metric-note">HEURISTIC STRUCTURAL INTEGRITY INDEX</div></div>
+ <div class="metric"><div class="metric-head"><span>Species mutation rate (μ)</span><b id="rateVal">8.2 × 10⁻¹⁰</b></div><div class="track"><div class="fill" id="rateBar" style="width:32%;background:#9b5de5"></div></div><div class="metric-note" id="rateNote">ORDER-OF-MAGNITUDE REFERENCE · CONTEXT DEPENDENT</div></div>
+ <div class="metric"><div class="metric-head"><span>Evolutionary fitness (w)</span><b id="fitnessVal">1.00</b></div><div class="track"><div class="fill" id="fitnessBar" style="width:100%"></div></div><div class="metric-note">RELATIVE FITNESS ESTIMATE · WILD TYPE = 1.00</div></div>
+ <div class="field-label">Phenotype & mechanism readout</div>
+ <div class="mutation-class" id="classBadge">REFERENCE STATE</div>
+ <div class="phenotype" id="phenotype"><strong>Wild-type baseline.</strong><br>The reference sequence is translated in triplets. No variant is currently applied. Select a locus, then introduce an in-silico edit to inspect possible molecular consequences.</div>
+ <div style="margin-top:auto;padding-top:12px;border-top:1px solid #ffffff12"><div class="eyebrow">SCIENTIFIC INTEGRITY</div><div style="font-size:10px;color:#7f96aa;line-height:1.35;margin-top:5px">Short teaching fragments and heuristic telemetry are used for interaction design. They are not full reference genomes, validated protein structures, clinical predictions, or measured mutation-rate estimates.</div></div>
+</aside>
+</main>
+<footer class="foot"><span>GENESIS // COMPARATIVE GENOMICS SIMULATOR</span><span>DNA → RNA → PROTEIN <span style="color:#00f5d4">●</span> LOCAL CLIENT RUNTIME</span></footer>
+</div>
+<div class="notice" id="notice"></div>
+<script>
+(() => {
+'use strict';
+const DATA = {
+ ecoli:{name:'Escherichia coli',gene:'rpoB',label:'RNA polymerase β subunit',fragment:'ATGACCGTTACCGATGAACTGACCTT',rate:'8.2 × 10⁻¹⁰',ratePct:32,context:'In bacteria, rpoB encodes the β subunit of RNA polymerase. Some substitutions in its rifampicin-binding region can reduce antibiotic binding and confer resistance, while changing transcription kinetics or imposing a growth cost. The effect depends on the exact amino-acid change and genetic background; this short fragment is not mapped to a resistance hotspot.'},
+ fly:{name:'Drosophila melanogaster',gene:'Antennapedia (Antp)',label:'Hox developmental transcription factor',fragment:'ATGGCTCAGGAGGAGCTGCTGACCAA',rate:'~10⁻⁹',ratePct:39,context:'Antennapedia is a Hox transcription factor that assigns segmental identity during development. Ectopic Antp expression in head tissues can cause a homeotic transformation in which antenna identity is replaced by leg identity. That classic phenotype is primarily associated with altered spatial regulation of gene expression, not a generic single-base mutation in every Antp coding segment.'},
+ maize:{name:'Zea mays',gene:'C1 / Ac-Ds system',label:'Anthocyanin-pathway transcriptional regulator',fragment:'ATGGACGACGAGGAGGAGGAGCTGAC',rate:'~10⁻⁸',ratePct:58,context:'C1 encodes a MYB-family transcriptional regulator required for anthocyanin pigmentation in maize tissues. The Ac/Ds system illustrates DNA transposon mobility: insertion of a Ds element into a pigment gene can disrupt expression, while excision in some cell lineages can restore activity and create variegated kernels. The displayed short sequence is a generic coding teaching fragment, not a verified C1 allele or transposon junction.'},
+ human:{name:'Homo sapiens',gene:'CCR5 / HBB',label:'Receptor / β-globin comparison',fragment:'ATGGAGAGCCAGGGCTGGGCATAAA',rate:'~1.2 × 10⁻⁸',ratePct:65,context:'CCR5 is a chemokine receptor used as a co-receptor by some HIV-1 strains; the naturally occurring CCR5-Δ32 allele is a 32-base-pair deletion that often prevents normal cell-surface expression. HBB encodes β-globin, and specific missense variants such as the HbS substitution alter hemoglobin polymerization under deoxygenating conditions. These are distinct genes and mechanisms; the interactive fragment is a generic coding sequence and does not recreate either allele.'}
+};
+const GENES={
+ ecoli:[['rpoB','rpoB — RNA polymerase β']],
+ fly:[['Antp','Antennapedia — Hox transcription factor']],
+ maize:[['C1','C1 — anthocyanin regulator'],['AcDs','Ac/Ds — transposable element model']],
+ human:[['CCR5','CCR5 — chemokine receptor'],['HBB','HBB — β-globin']]
+};
+const CODONS={
+ TTT:'F',TTC:'F',TTA:'L',TTG:'L',TCT:'S',TCC:'S',TCA:'S',TCG:'S',TAT:'Y',TAC:'Y',TAA:'*',TAG:'*',TGT:'C',TGC:'C',TGA:'*',TGG:'W',
+ CTT:'L',CTC:'L',CTA:'L',CTG:'L',CCT:'P',CCC:'P',CCA:'P',CCG:'P',CAT:'H',CAC:'H',CAA:'Q',CAG:'Q',CGT:'R',CGC:'R',CGA:'R',CGG:'R',
+ ATT:'I',ATC:'I',ATA:'I',ATG:'M',ACT:'T',ACC:'T',ACA:'T',ACG:'T',AAT:'N',AAC:'N',AAA:'K',AAG:'K',AGT:'S',AGC:'S',AGA:'R',AGG:'R',
+ GTT:'V',GTC:'V',GTA:'V',GTG:'V',GCT:'A',GCC:'A',GCA:'A',GCG:'A',GAT:'D',GAC:'D',GAA:'E',GAG:'E',GGT:'G',GGC:'G',GGA:'G',GGG:'G'
+};
+const AA={A:'Ala',R:'Arg',N:'Asn',D:'Asp',C:'Cys',Q:'Gln',E:'Glu',G:'Gly',H:'His',I:'Ile',L:'Leu',K:'Lys',M:'Met',F:'Phe',P:'Pro',S:'Ser',T:'Thr',W:'Trp',Y:'Tyr',V:'Val','*':'STOP'};
+const POLAR={A:0.1,V:0.1,I:0.1,L:0.1,M:0.1,F:0.05,W:0.15,P:0.1,G:0.2,S:0.65,T:0.6,C:0.55,Y:0.55,N:0.85,Q:0.85,D:1,R:1,K:1,H:0.75,'*':0};
+let species='ecoli',gene='rpoB',reference=DATA.ecoli.fragment,sequence=reference,selected=-1,edited=false,lastClass='REFERENCE',lastEffect=0;
+const $=id=>document.getElementById(id);
+function codons(seq){let out=[];for(let i=0;i+2<seq.length;i+=3)out.push(seq.slice(i,i+3));return out}
+function translate(seq){return codons(seq).map(c=>CODONS[c]||'?')}
+function classify(ref,seq){
+ const a=translate(ref),b=translate(seq);if(seq.length%3!==ref.length%3 || seq.length!==ref.length)return 'FRAMESHIFT';
+ if(seq===ref)return 'REFERENCE';
+ let diffs=[];for(let i=0;i<Math.min(a.length,b.length);i++)if(a[i]!==b[i])diffs.push(i);
+ if(!diffs.length)return 'SILENT';
+ if(diffs.some(i=>b[i]==='*'&&a[i]!=='*'))return 'NONSENSE';
+ return 'MISSENSE';
+}
+function renderSequence(){
+ $('sequence').innerHTML='';[...sequence].forEach((b,i)=>{const el=document.createElement('button');el.className='base '+b+((edited&&reference[i]!==b)?' changed':'')+(selected===i?' selected':'');el.textContent=b;el.title=`Position ${i+1}: ${b}`;el.addEventListener('click',()=>{selected=i;renderSequence();$('editStatus').textContent=`POSITION ${i+1} SELECTED · ${b} → choose operation and replacement base.`});$('sequence').appendChild(el)});
+ $('seqCount').textContent=sequence.length+' NT';$('geneMeta').textContent=gene+' / '+(edited?'VARIANT':'REFERENCE TEACHING FRAGMENT');
+}
+function explain(cls,refAA,varAA){
+ const d=DATA[species];const before=refAA.join(''),after=varAA.join('');
+ if(cls==='REFERENCE')return {badge:'REFERENCE STATE',color:'var(--cyan)',text:`<strong>Wild-type teaching baseline.</strong><br>${d.context}`};
+ const descriptions={
+ SILENT:`<strong>Synonymous (silent) substitution.</strong><br>The nucleotide sequence changed, but the translated amino-acid sequence did not. The protein's primary sequence is therefore unchanged in this simplified model. Real synonymous variants can still influence codon usage, mRNA structure, splicing, or translation rate.`,
+ MISSENSE:`<strong>Missense substitution.</strong><br>At least one codon now specifies a different amino acid. A change in side-chain size, charge, or polarity can alter local packing, hydrogen bonding, catalytic contacts, or protein interactions. The phenotype depends on the residue's structural and functional context; a missense label alone does not establish harm or adaptation.`,
+ NONSENSE:`<strong>Premature stop (nonsense) variant.</strong><br>A codon has become a termination signal, potentially shortening the polypeptide. Depending on transcript position and gene context, the mRNA may undergo nonsense-mediated decay or produce a truncated protein lacking important domains.`,
+ FRAMESHIFT:`<strong>Frameshift insertion/deletion.</strong><br>The sequence length changed by a number not divisible by three, shifting downstream codon boundaries. This can replace much of the downstream amino-acid sequence and often introduces a premature stop. The actual consequence depends on exon structure, transcript, and position.`
+ };
+ return {badge:cls,color:cls==='MISSENSE'?'var(--violet)':'var(--red)',text:descriptions[cls]+`<br><br><span style="color:#7795a8">REFERENCE AA:</span> ${before||'—'}<br><span style="color:#7795a8">VARIANT AA:</span> ${after||'—'}<br><br><span style="color:#7795a8">LOCUS CONTEXT:</span> ${d.context}`};
+}
+function update(){
+ const mrna=sequence.replace(/T/g,'U'),aa=translate(sequence),refAA=translate(reference),cls=classify(reference,sequence);
+ $('mrna').textContent=codons(mrna).join(' · ')||'—';
+ $('protein').textContent=aa.map(x=>AA[x]||x).join(' – ')||'—';
+ $('mutationStatus').textContent='CLASS: '+cls+' / '+(cls==='REFERENCE'?'NO EDIT':'VARIANT SIMULATION');
+ $('analysisText').textContent=`${codons(sequence).length} complete codons · ${aa.length} translated residues · ${Math.max(0,sequence.length%3)} trailing nt`;
+ const info=explain(cls,refAA,aa);$('classBadge').textContent=info.badge;$('classBadge').style.color=info.color;$('classBadge').style.borderColor=info.color;$('phenotype').innerHTML=info.text;
+ let effect=0;if(cls==='SILENT')effect=.06;else if(cls==='MISSENSE')effect=.22;else if(cls==='NONSENSE')effect=.72;else if(cls==='FRAMESHIFT')effect=.88;
+ const delta=aa.reduce((s,x,i)=>s+Math.abs((POLAR[x]??.4)-(POLAR[refAA[i]]??.4)),0);
+ effect=Math.min(.96,effect+delta*.11);lastEffect=effect;lastClass=cls;
+ const stability=Math.round(96-effect*68),fitness=Math.max(.08,1-effect*(species==='ecoli'&&gene==='rpoB'?.45:.8));
+ $('stabilityVal').textContent=stability+'%';$('stabilityBar').style.width=stability+'%';$('stabilityBar').style.background=stability<55?'var(--red)':stability<78?'var(--violet)':'var(--cyan)';
+ $('fitnessVal').textContent=fitness.toFixed(2);$('fitnessBar').style.width=(fitness*100)+'%';$('fitnessBar').style.background=fitness<.5?'var(--red)':fitness<.8?'var(--violet)':'var(--cyan)';
+ $('rateVal').textContent=DATA[species].rate;$('rateBar').style.width=DATA[species].ratePct+'%';
+ renderSequence();drawMolecule();
+}
+function mutate(){
+ if(selected<0){notify('SELECT A NUCLEOTIDE FIRST');return}
+ const op=$('operation').value,base=$('newBase').value;let s=sequence;
+ if(op==='sub'){if(s[selected]===base){notify('BASE ALREADY MATCHES');return}s=s.slice(0,selected)+base+s.slice(selected+1)}
+ if(op==='ins')s=s.slice(0,selected)+base+s.slice(selected);
+ if(op==='del')s=s.slice(0,selected)+s.slice(selected+1);
+ sequence=s;edited=true;selected=-1;$('editStatus').textContent='EDIT COMMITTED TO LOCAL SIMULATION · '+op.toUpperCase();update();notify('IN-SILICO VARIANT APPLIED');
+}
+function stress(type){
+ let s=sequence,idx=Math.max(0,Math.floor(s.length*.45));
+ if(type==='uv'){// deterministic teaching proxy for a lesion-associated transition
+   const i=s.indexOf('TT');if(i>=0){idx=i+1;s=s.slice(0,idx)+'C'+s.slice(idx+1)}else{s=s.slice(0,idx)+'C'+s.slice(idx+1)}
+ }else if(type==='ems'){const i=s.indexOf('G');idx=i>=0?i:idx;s=s.slice(0,idx)+'A'+s.slice(idx+1)}
+ else if(type==='transposon'){s=s.slice(0,idx)+'GGC'+s.slice(idx)}
+ else {const b=s[idx];s=s.slice(0,idx)+(b==='A'?'G':'A')+s.slice(idx+1)}
+ sequence=s;edited=true;selected=-1;$('editStatus').textContent='STRESSOR MODEL: '+type.toUpperCase()+' · DETERMINISTIC DEMONSTRATION EDIT';update();notify(type.toUpperCase()+' MODEL EVENT');
+}
+function setSpecies(key){
+ species=key;gene=GENES[key][0][0];reference=DATA[key].fragment;sequence=reference;edited=false;selected=-1;
+ document.querySelectorAll('.species').forEach(b=>b.classList.toggle('active',b.dataset.species===key));
+ $('geneSelect').innerHTML=GENES[key].map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('');
+ $('geneSelect').value=gene;$('editStatus').textContent='SPECIMEN LOADED · REFERENCE FRAGMENT RESTORED';update();
+}
+function reset(){sequence=reference;edited=false;selected=-1;$('editStatus').textContent='REFERENCE FRAGMENT RESTORED';update();notify('SEQUENCE RESET')}
+function notify(msg){const n=$('notice');n.textContent=msg;n.classList.add('show');clearTimeout(notify.t);notify.t=setTimeout(()=>n.classList.remove('show'),1600)}
+$('speciesList').addEventListener('click',e=>{const b=e.target.closest('[data-species]');if(b)setSpecies(b.dataset.species)});
+$('geneSelect').addEventListener('change',e=>{gene=e.target.value;reference=DATA[species].fragment;sequence=reference;edited=false;selected=-1;update();$('geneMeta').textContent=gene+' / REFERENCE TEACHING FRAGMENT'});
+$('applyMutation').addEventListener('click',mutate);$('reset').addEventListener('click',reset);
+$('randomize').addEventListener('click',()=>{const i=Math.floor(Math.random()*sequence.length),b=['A','T','C','G'].filter(x=>x!==sequence[i])[Math.floor(Math.random()*3)];sequence=sequence.slice(0,i)+b+sequence.slice(i+1);edited=true;selected=-1;$('editStatus').textContent='RANDOM SINGLE-BASE VARIANT GENERATED AT '+(i+1);update()});
+document.querySelectorAll('[data-stress]').forEach(b=>b.addEventListener('click',()=>stress(b.dataset.stress)));
+function drawMolecule(){
+ const c=$('molCanvas'),ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
+ c.width=Math.floor(w*devicePixelRatio);c.height=Math.floor(h*devicePixelRatio);ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);ctx.clearRect(0,0,w,h);
+ const cls=lastClass,color=cls==='REFERENCE'?'#00f5d4':cls==='MISSENSE'?'#9b5de5':'#ff0055',cx=w*.5,cy=h*.49,amp=Math.min(75,w*.17),turns=3.4,steps=130,phase=performance.now()*.00045;
+ ctx.lineWidth=1.3;
+ for(let strand=0;strand<2;strand++){ctx.beginPath();for(let i=0;i<=steps;i++){let t=i/steps,x=cx+Math.sin(t*Math.PI*2*turns+phase+strand*Math.PI)*amp,y=cy+(t-.5)*h*.78;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.strokeStyle=strand? '#5686bd99':color+'bb';ctx.shadowBlur=12;ctx.shadowColor=color;ctx.stroke()}
+ ctx.shadowBlur=0;
+ for(let i=0;i<24;i++){let t=i/23,angle=t*Math.PI*2*turns+phase,x1=cx+Math.sin(angle)*amp,x2=cx+Math.sin(angle+Math.PI)*amp,y=cy+(t-.5)*h*.78;if(i%2===0){ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.strokeStyle='#70a9bf55';ctx.stroke()}}
+ // Fold-like trace: side-chain polarity changes modulate radius and irregularity.
+ const aas=translate(sequence);ctx.beginPath();let px=cx,py=cy;for(let i=0;i<Math.max(1,aas.length*4);i++){let a=i*.37+phase*1.4,pol=POLAR[aas[i%aas.length]]??.4,r=18+pol*33+lastEffect*17+Math.sin(i*.71)*8,x=cx+Math.cos(a)*r*1.7,y=cy+Math.sin(a)*r*.72;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}
+ ctx.strokeStyle=cls==='REFERENCE'?'#00f5d477':color;ctx.lineWidth=2;ctx.shadowBlur=15;ctx.shadowColor=color;ctx.stroke();ctx.shadowBlur=0;
+ for(let i=0;i<Math.min(aas.length,18);i++){let a=i*.37+phase*1.4,pol=POLAR[aas[i]]??.4,r=18+pol*33+lastEffect*17+Math.sin(i*.71)*8,x=cx+Math.cos(a)*r*1.7,y=cy+Math.sin(a)*r*.72;ctx.beginPath();ctx.arc(x,y,2.1+pol*1.4,0,Math.PI*2);ctx.fillStyle=pol>.7?'#9b5de5':color;ctx.fill()}
+}
+let anim;function animate(){const c=$('molCanvas'),ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight;if(w&&h){if(c.width!==Math.floor(w*devicePixelRatio)||c.height!==Math.floor(h*devicePixelRatio))drawMolecule();}anim=requestAnimationFrame(animate)}
+function particles(){const c=$('particles'),ctx=c.getContext('2d');let pts=[];function resize(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);pts=Array.from({length:Math.min(75,Math.floor(innerWidth/18))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22}))}resize();addEventListener('resize',resize);function frame(){ctx.clearRect(0,0,innerWidth,innerHeight);for(let i=0;i<pts.length;i++){let p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>innerWidth)p.vx*=-1;if(p.y<0||p.y>innerHeight)p.vy*=-1;ctx.fillStyle='#00f5d477';ctx.fillRect(p.x,p.y,1.5,1.5);for(let j=i+1;j<pts.length;j++){let q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<115){ctx.strokeStyle=`rgba(0,245,212,${.11*(1-d/115)})`;ctx.lineWidth=.6;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}}requestAnimationFrame(frame)}frame()}
+function clock(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('en-GB',{hour12:false})}
+setSpecies('ecoli');particles();clock();setInterval(clock,1000);animate();
+setTimeout(()=>$('boot').classList.add('hide'),2300);
+})();
+</script>
+</body>
+</html>
